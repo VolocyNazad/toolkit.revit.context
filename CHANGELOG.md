@@ -6,9 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.0.11] - 2026-12-14
+
 ### Changed
 
-- Moved package versions to central package management (`Directory.Packages.props` and `tests/Directory.Packages.props`); Revit API package versions follow the selected build configuration.
+- Cache `ControlledApplication` and `UIApplication` in `RevitContext` so repeated context reads no longer allocate new Revit wrappers.
 
 ## [0.0.10] - 2026-10-15
 
