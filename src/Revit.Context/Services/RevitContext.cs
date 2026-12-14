@@ -13,38 +13,47 @@ namespace Revit.Context.Services;
 /// </summary>
 public sealed class RevitContext : IRevitContextInitializer, IRevitContext
 {
+    private Application? _application;
+    private UIApplication? _uiApplication;
+    private ControlledApplication? _controlledApplication;
+
     /// <inheritdoc />
     public void Initialize(UIControlledApplication uIControlledApplication)
     {
         Guard.ThrowIfNull(uIControlledApplication, nameof(uIControlledApplication));
 
         UIControlledApplication = uIControlledApplication;
-        uIControlledApplication.ControlledApplication.ApplicationInitialized += ControlledApplication_ApplicationInitialized;
+        var controlledApplication = uIControlledApplication.ControlledApplication;
+        _controlledApplication = controlledApplication;
+        controlledApplication.ApplicationInitialized += ControlledApplication_ApplicationInitialized;
     }
 
     /// <inheritdoc />
     public UIControlledApplication? UIControlledApplication { get; private set; }
 
     /// <inheritdoc />
-    public ControlledApplication? ControlledApplication => UIControlledApplication?.ControlledApplication;
+    public ControlledApplication? ControlledApplication => _controlledApplication;
 
     /// <inheritdoc />
-    public UIApplication? UIApplication => Application is null ? null : new UIApplication(Application);
+    public UIApplication? UIApplication => _uiApplication;
 
     /// <inheritdoc />
-    public Application? Application { get; private set; }
+    public Application? Application => _application;
 
     /// <inheritdoc />
     public UIDocument? ActiveUIDocument => UIApplication?.ActiveUIDocument;
 
     /// <inheritdoc />
-    public Document? ActiveDocument => ActiveUIDocument?.Document;
+    public Document? ActiveDocument => UIApplication?.ActiveUIDocument?.Document;
 
     /// <summary>
-    /// Handles the <c>ApplicationInitialized</c> event and captures the <see cref="Application"/> instance.
+    /// Handles the <c>ApplicationInitialized</c> event and captures the <see cref="Application"/> instance
+    /// together with the cached <see cref="UIApplication"/> wrapper.
     /// </summary>
     private void ControlledApplication_ApplicationInitialized(object? sender, ApplicationInitializedEventArgs args)
     {
-        Application = (Application?)sender;
+        var application = (Application?)sender;
+        _application = application;
+        _uiApplication = application is null ? null : new UIApplication(application);
     }
 }
