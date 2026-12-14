@@ -19,31 +19,42 @@ public sealed class RevitContext : IRevitContextInitializer, IRevitContext
         Guard.ThrowIfNull(uIControlledApplication, nameof(uIControlledApplication));
 
         UIControlledApplication = uIControlledApplication;
-        uIControlledApplication.ControlledApplication.ApplicationInitialized += ControlledApplication_ApplicationInitialized;
+        var controlledApplication = uIControlledApplication.ControlledApplication;
+        ControlledApplication = controlledApplication;
+        controlledApplication.ApplicationInitialized += OnApplicationInitialized;
     }
 
     /// <inheritdoc />
     public UIControlledApplication? UIControlledApplication { get; private set; }
 
     /// <inheritdoc />
-    public ControlledApplication? ControlledApplication => UIControlledApplication?.ControlledApplication;
+    public ControlledApplication? ControlledApplication { get; private set; }
 
     /// <inheritdoc />
-    public UIApplication? UIApplication => Application is null ? null : new UIApplication(Application);
+    public UIApplication? UIApplication { get; private set; }
 
     /// <inheritdoc />
-    public Application? Application { get; private set; }
+    public Application? Application
+    {
+        get;
+        private set
+        {
+            field = value;
+            UIApplication = value is null ? null : new(value);
+        }
+    }
 
     /// <inheritdoc />
     public UIDocument? ActiveUIDocument => UIApplication?.ActiveUIDocument;
 
     /// <inheritdoc />
-    public Document? ActiveDocument => ActiveUIDocument?.Document;
+    public Document? ActiveDocument => UIApplication?.ActiveUIDocument?.Document;
 
     /// <summary>
-    /// Handles the <c>ApplicationInitialized</c> event and captures the <see cref="Application"/> instance.
+    /// Handles the <c>ApplicationInitialized</c> event and captures the <see cref="Application"/> instance
+    /// together with the cached <see cref="UIApplication"/> wrapper.
     /// </summary>
-    private void ControlledApplication_ApplicationInitialized(object? sender, ApplicationInitializedEventArgs args)
+    private void OnApplicationInitialized(object? sender, ApplicationInitializedEventArgs args)
     {
         Application = (Application?)sender;
     }

@@ -9,8 +9,8 @@ namespace Revit.Context.DI;
 /// </summary>
 public static class Registrator
 {
-	extension(IServiceCollection services)
-	{
+    extension(IServiceCollection services)
+    {
         /// <summary>
         /// Registers <see cref="RevitContext"/> as a singleton and exposes it as both
         /// <see cref="IRevitContext"/> and <see cref="IRevitContextInitializer"/>.
@@ -18,8 +18,7 @@ public static class Registrator
         /// <returns>The same <see cref="IServiceCollection"/> instance for chaining.</returns>
         public IServiceCollection AddRevitContext() => services
             .AddSingleton<RevitContext>()
-            .AddSingleton<IRevitContext>(i => i.GetRequiredService<RevitContext>())
-            .AddSingleton<IRevitContextInitializer>(i => i.GetRequiredService<RevitContext>())
-       ;
+            .AddSingleton<IRevitContext>(static provider => provider.GetRequiredService<RevitContext>())
+            .AddSingleton<IRevitContextInitializer>(static provider => provider.GetRequiredService<RevitContext>());
     }
 }
