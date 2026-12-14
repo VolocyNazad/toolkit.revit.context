@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Cache `ControlledApplication` and `UIApplication` in `RevitContext` so repeated context reads no longer allocate new Revit wrappers.
+
 ## [0.0.10] - 2026-10-15
 
 ### Added
