@@ -1,0 +1,1 @@
+Split `IRevitContext` into the non-UI `IRevitContext` (`ControlledApplication`, `Application`, `ActiveDocument`) and the inheriting `IRevitUiContext` (`UIControlledApplication`, `UIApplication`, `ActiveUIDocument`); `AddRevitContext()` registers both for the same singleton.

@@ -33,9 +33,11 @@ public class RegistratorTests
 
         var concrete = provider.GetRequiredService<RevitContext>();
         var context = provider.GetRequiredService<IRevitContext>();
+        var uiContext = provider.GetRequiredService<IRevitUiContext>();
         var initializer = provider.GetRequiredService<IRevitContextInitializer>();
 
         Assert.Same(concrete, context);
+        Assert.Same(concrete, uiContext);
         Assert.Same(concrete, initializer);
     }
 

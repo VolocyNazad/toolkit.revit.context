@@ -13,7 +13,14 @@ public class RevitContextTests
         var context = new RevitContext();
 
         Assert.IsAssignableFrom<IRevitContext>(context);
+        Assert.IsAssignableFrom<IRevitUiContext>(context);
         Assert.IsAssignableFrom<IRevitContextInitializer>(context);
+    }
+
+    [Fact]
+    public void IRevitUiContext_InheritsIRevitContext()
+    {
+        Assert.True(typeof(IRevitContext).IsAssignableFrom(typeof(IRevitUiContext)));
     }
 
     [Fact(Skip = "Requires Revit to be installed: reading Revit-typed properties (UIControlledApplication, etc.) " +
