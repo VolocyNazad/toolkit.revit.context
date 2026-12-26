@@ -1,18 +1,16 @@
 using Autodesk.Revit.ApplicationServices;
-using Autodesk.Revit.UI;
 
 namespace Revit.Context.Abstractions.Services;
 
 /// <summary>
-/// Provides read access to Revit API context objects (application, UI application, active document, etc.).
+/// Provides read access to the non-UI Revit API context objects (application and active document).
 /// </summary>
+/// <remarks>
+/// The contract exposes no Revit UI API types. Consumers that need the UI application or the active
+/// UI document use <see cref="IRevitUiContext"/>, which inherits this interface.
+/// </remarks>
 public interface IRevitContext
 {
-    /// <summary>
-    /// Gets the <see cref="Autodesk.Revit.UI.UIControlledApplication"/> instance provided on add-in startup.
-    /// </summary>
-    UIControlledApplication? UIControlledApplication { get; }
-
     /// <summary>
     /// Gets the <see cref="Autodesk.Revit.ApplicationServices.ControlledApplication"/> associated with the current session.
     /// </summary>
@@ -22,16 +20,6 @@ public interface IRevitContext
     /// Gets the Revit <see cref="Autodesk.Revit.ApplicationServices.Application"/> instance, available once Revit has finished initializing.
     /// </summary>
     Application? Application { get; }
-
-    /// <summary>
-    /// Gets the <see cref="Autodesk.Revit.UI.UIApplication"/> instance, available once Revit has finished initializing.
-    /// </summary>
-    UIApplication? UIApplication { get; }
-
-    /// <summary>
-    /// Gets the currently active <see cref="Autodesk.Revit.UI.UIDocument"/>, if any.
-    /// </summary>
-    UIDocument? ActiveUIDocument { get; }
 
     /// <summary>
     /// Gets the currently active <see cref="Autodesk.Revit.DB.Document"/>, if any.

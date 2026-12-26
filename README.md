@@ -10,9 +10,10 @@ Revit.Context is a set of services for accessing the Revit API context with supp
 
 ## Features
 
-- `IRevitContext` — an interface for accessing Revit API context objects: `UIControlledApplication`, `ControlledApplication`, `Application`, `UIApplication`, `ActiveUIDocument`, `ActiveDocument`.
+- `IRevitContext` — an interface for accessing the non-UI Revit API context objects: `ControlledApplication`, `Application`, `ActiveDocument`. Its contract references no Revit UI types.
+- `IRevitUiContext` — inherits `IRevitContext` and adds the UI context objects: `UIControlledApplication`, `UIApplication`, `ActiveUIDocument`.
 - `IRevitContextInitializer` — an interface for initializing the context during add-in startup (`OnStartup`).
-- `RevitContext` — the single implementation of both interfaces; it tracks the `ApplicationInitialized` event so that `Application` and its derived properties (`UIApplication`, `ActiveUIDocument`, `ActiveDocument`) become available right after Revit starts, not only after a document is opened.
+- `RevitContext` — the single implementation of `IRevitUiContext` (and therefore `IRevitContext`) and `IRevitContextInitializer`; it tracks the `ApplicationInitialized` event so that `Application` and its derived properties (`UIApplication`, `ActiveUIDocument`, `ActiveDocument`) become available right after Revit starts, not only after a document is opened.
 - One-line DI registration via `AddRevitContext()`.
 
 ## Installation
@@ -47,7 +48,7 @@ public Result OnStartup(UIControlledApplication application)
 }
 ```
 
-Using the context in any service:
+Using the non-UI context in any service:
 
 ```csharp
 using Revit.Context.Abstractions.Services;
@@ -56,8 +57,24 @@ public sealed class MyService(IRevitContext context)
 {
     public void DoSomething()
     {
+        var app = context.Application;
         var doc = context.ActiveDocument;
+        // ...
+    }
+}
+```
+
+Using the UI context when the Revit UI application or the active UI document is needed:
+
+```csharp
+using Revit.Context.Abstractions.Services;
+
+public sealed class MyUiService(IRevitUiContext context)
+{
+    public void DoSomething()
+    {
         var uiApp = context.UIApplication;
+        var uiDoc = context.ActiveUIDocument;
         // ...
     }
 }

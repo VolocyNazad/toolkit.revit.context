@@ -6,12 +6,13 @@ using Revit.Context.Abstractions.Services;
 namespace Revit.Context.Services;
 
 /// <summary>
-/// Default implementation of <see cref="IRevitContext"/> and <see cref="IRevitContextInitializer"/>.
+/// Default implementation of <see cref="IRevitUiContext"/> (and therefore <see cref="IRevitContext"/>) and
+/// <see cref="IRevitContextInitializer"/>.
 /// Subscribes to the <c>ApplicationInitialized</c> event so that <see cref="Application"/> and the properties
 /// derived from it (<see cref="UIApplication"/>, <see cref="ActiveUIDocument"/>, <see cref="ActiveDocument"/>)
 /// become available right after Revit finishes starting, not only after a document is opened.
 /// </summary>
-public sealed class RevitContext : IRevitContextInitializer, IRevitContext
+public sealed class RevitContext : IRevitContextInitializer, IRevitUiContext
 {
     /// <inheritdoc />
     public void Initialize(UIControlledApplication uIControlledApplication)

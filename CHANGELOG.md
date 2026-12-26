@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.0.12] - 2026-12-26
+
+### Changed
+
+- **Breaking:** split `IRevitContext` into the non-UI `IRevitContext` (`ControlledApplication`, `Application`, `ActiveDocument`) and the inheriting `IRevitUiContext` (`UIControlledApplication`, `UIApplication`, `ActiveUIDocument`). `AddRevitContext()` registers both interfaces for the same singleton; consumers that read UI properties must inject `IRevitUiContext`.
+- Updated `Microsoft.Extensions.DependencyInjection.Abstractions` and the test `Microsoft.Extensions.DependencyInjection` package to version 11.0.1.
+
 ## [0.0.11] - 2026-12-14
 
 ### Changed
